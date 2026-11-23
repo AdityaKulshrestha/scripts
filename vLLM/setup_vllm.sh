@@ -425,10 +425,7 @@ install_xpu_build() {
         
         log_info "Building vLLM..."
         VLLM_TARGET_DEVICE=xpu pip install --no-build-isolation -e . -v
-        
-        log_info "Installing triton-xpu..."
-        pip uninstall -y triton triton-xpu 2>/dev/null || true
-        pip install triton-xpu==3.7.0 --extra-index-url https://download.pytorch.org/whl/xpu
+
     fi
     
     log_success "vLLM for XPU built successfully!"
